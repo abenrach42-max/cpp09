@@ -6,7 +6,7 @@
 /*   By: abenrach <abenrach@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 15:51:33 by abenrach          #+#    #+#             */
-/*   Updated: 2026/11/13 17:11:20 by abenrach         ###   ########.fr       */
+/*   Updated: 2026/12/03 16:28:13 by abenrach         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,62 +77,69 @@ Database::~Database(void){}
 std::string take_str_input(std::string line)
 {
     size_t  pos = line.find('|');
+    if (pos == std::string::npos)
+        throw std::invalid_argument("Error: Bad date input => " + line);
     std::string date = line.substr(0, pos);
     // find if space at the last
     pos = date.find_last_not_of(" \n\t");
     if (pos != std::string::npos)
         date = date.substr(0, pos + 1);
     else
-        return ("none");
+        throw std::invalid_argument("Error: Bad date input => " + line);
     // find if space at the end
     pos = date.find_first_not_of(" \n\t");
     if (pos != std::string::npos)
         date = date.substr(pos);
     // parsing
     if (date.length() != 10)
-        return ("none");
+        throw std::invalid_argument("Error: Bad date input => " + line);
     return (date);
 }
 
-double  take_dbl_input(std::string line)
+double take_dbl_input(const std::string& line)
 {
-    size_t  pos = line.find('|');
-    std::string nb = line.substr(pos + 1);
-    // for space at the last
-    pos = nb.find_last_not_of(" \n\t");
+    size_t pos = line.find('|');
     if (pos == std::string::npos)
-        return (-1);
+        throw std::invalid_argument("Error: bad input => " + line);
+    std::string nb = line.substr(pos + 1);
+    pos = nb.find_last_not_of(" \n\t\r");
+    if (pos == std::string::npos)
+        throw std::invalid_argument("Error: bad input => " + line);
     nb = nb.substr(0, pos + 1);
-    // convert
-    char    *ptr = NULL;
-    double  value = std::strtod(nb.c_str(), &ptr);
-    if (ptr == nb.c_str())  // si le strtod a fait aucune convertion et donc a renvoyer ptr tel que ptr = nb (sachant que ptr a la meme adresse memoire que nb.c_str)
-        return (-1);
+    char *ptr = NULL;
+    errno = 0;
+    double value = std::strtod(nb.c_str(), &ptr);
+    if (ptr == nb.c_str() || errno == ERANGE)
+        throw std::invalid_argument("Error: bad input => " + line);
     for (size_t i = 0; ptr[i] != '\0'; i++)
     {
-        if (std::isspace(ptr[i]))
-            continue ;
-        else
-            return (-1);
+        if (!std::isspace(static_cast<unsigned char>(ptr[i])))
+            throw std::invalid_argument("Error: bad input => " + line);
     }
-    return (value);
+    if (value < 0)
+        throw std::invalid_argument("Error: not a positive number");
+    if (value > 1000)
+        throw std::invalid_argument("Error: too large a number");
+    return value;
 }
 
 void    Database::find_line_in_csv(std::string line)
 {
-    size_t  pos = line.find('|');
-    if (pos == std::string::npos)
-        return ;
     std::string date = take_str_input(line);
-    if (date == "none")
-        throw std::invalid_argument("Error: Bad date input");
     double  nb = take_dbl_input(line);
     if (nb < 0)
         throw std::invalid_argument("Error: Not valid number");
+    if (nb > 1000)
+        throw std::invalid_argument("Error: too large a number");
     std::map<std::string, double>::iterator it = this->_data.find(date);
     if (it == this->_data.end())
     {
-        std::cout << "Pas trouver" << std::endl;
+        std::map<std::string, double>::iterator it = this->_data.lower_bound(date);
+        if (it == this->_data.begin())
+            throw std::invalid_argument("Error: bad input => " + line);
+        --it;
+        std::cout << std::setprecision(15);
+        std::cout << it->first << " => " << nb << " = " << (it->second * nb) << std::endl;
     }
     else
     {

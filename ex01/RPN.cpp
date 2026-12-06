@@ -12,7 +12,7 @@
 
 #include "RPN.hpp"
 
-void    do_add(std::stack<long> &pile)
+void    do_add(std::stack<long, std::list<long> > &pile)
 {
     if (pile.size() <= 1)
         throw std::invalid_argument("Error: We can't perform addition");
@@ -24,7 +24,7 @@ void    do_add(std::stack<long> &pile)
     return ;
 }
 
-void    do_sub(std::stack<long> &pile)
+void    do_sub(std::stack<long, std::list<long> > &pile)
 {
     if (pile.size() <= 1)
         throw std::invalid_argument("Error: We can't perform subtraction");
@@ -36,7 +36,7 @@ void    do_sub(std::stack<long> &pile)
     return ;
 }
 
-void    do_mult(std::stack<long> &pile)
+void    do_mult(std::stack<long, std::list<long> > &pile)
 {
     if (pile.size() <= 1)
         throw std::invalid_argument("Error: We can't perform multiplication");
@@ -48,7 +48,7 @@ void    do_mult(std::stack<long> &pile)
     return ;
 }
 
-void    do_div(std::stack<long> &pile)
+void    do_div(std::stack<long, std::list<long> > &pile)
 {
     if (pile.size() <= 1)
         throw std::invalid_argument("Error: We can't perform division");
@@ -60,8 +60,9 @@ void    do_div(std::stack<long> &pile)
     return ;
 }
 
-void    do_operation(std::stack<long> &pile, char c)
+void    do_operation(std::stack<long, std::list<long> > &pile, char c)
 {
+    // ici je n'ai pas gerer les nb negatif car deja de 1 ce n'es pas l'objectif de l'exo et de 2 le sujet dit "Your program must be able to use a positive integer sequence as an argument." mais il precise aucunement qu'on doit gerer les nombres negatifs
     if (c == '+')
         do_add(pile);
     else if (c == '-')

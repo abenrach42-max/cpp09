@@ -19,7 +19,7 @@ int main(int ac, char **av)
         std::cout << "Error: Please follow this model: ./RNP <inverted_polish_mathematical>" << std::endl;
         return (1);
     }
-    std::stack<long>    pile;
+    std::stack<long, std::list<long> >    pile;
     size_t  i = 0;
     while (av[1][i] && av[1][i] == ' ')
         i++;
