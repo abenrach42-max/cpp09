@@ -53,6 +53,8 @@ void    do_div(std::stack<long, std::list<long> > &pile)
     if (pile.size() <= 1)
         throw std::invalid_argument("Error: We can't perform division");
     long tmp1 = pile.top();
+    if (tmp1 == 0)
+        throw std::invalid_argument("Error: division by zero");
     pile.pop();
     long tmp2 = pile.top();
     pile.pop();
