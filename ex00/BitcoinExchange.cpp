@@ -6,7 +6,7 @@
 /*   By: abenrach <abenrach@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 15:51:33 by abenrach          #+#    #+#             */
-/*   Updated: 2026/12/03 16:28:13 by abenrach         ###   ########.fr       */
+/*   Updated: 2026/12/06 17:20:46 by abenrach         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,8 +91,23 @@ std::string take_str_input(std::string line)
     if (pos != std::string::npos)
         date = date.substr(pos);
     // parsing
-    if (date.length() != 10)
+    if (date.length() != 10 || date[4] != '-' || date[7] != '-')
         throw std::invalid_argument("Error: Bad date input => " + line);
+    for (size_t i = 0; i < date.length(); i++)
+    {
+        if (i != 4 && i != 7 && !std::isdigit(date[i]))
+            throw std::invalid_argument("Error: bad input => fdas" + line);
+    }
+    int year = std::atoi(date.substr(0, 4).c_str()); // en cas d'erreur substr envoie une exception et c'est parfait car j'ai un catch
+    int month = std::atoi(date.substr(5, 2).c_str());
+    int day = std::atoi(date.substr(8, 2).c_str());
+    int max_days[] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+    if ((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0))
+        max_days[1] = 29;
+    if (month < 1 || month > 12)
+        throw std::invalid_argument("Error: bad input month => " + line);
+    if (day < 1 || max_days[month - 1] < day)
+        throw std::invalid_argument("Error: bad input day => " + line);
     return (date);
 }
 
