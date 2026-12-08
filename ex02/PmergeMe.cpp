@@ -6,7 +6,7 @@
 /*   By: abenrach <abenrach@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 16:54:01 by abenrach          #+#    #+#             */
-/*   Updated: 2026/12/03 18:48:09 by abenrach         ###   ########.fr       */
+/*   Updated: 2026/12/08 13:13:02 by abenrach         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,7 +81,11 @@ std::vector<size_t> buildJacobsthalOrder_v(size_t pendSize)
     size_t currJ = 3;
     while (prevJ < maxK)
     {
-        size_t high = (currJ < maxK) ? currJ : maxK;
+        size_t high;
+        if (currJ < maxK)
+            high = currJ;
+        else
+            high = maxK;
         for (size_t k = high; k > prevJ; --k)
             order.push_back(k - 2);
         size_t nextJ = currJ + 2 * prevJ;
@@ -101,7 +105,11 @@ std::deque<size_t> buildJacobsthalOrder_d(size_t pendSize)
     size_t currJ = 3;
     while (prevJ < maxK)
     {
-        size_t high = (currJ < maxK) ? currJ : maxK;
+        size_t high;
+        if (currJ < maxK)
+            high = currJ;
+        else
+            high = maxK;
         for (size_t k = high; k > prevJ; --k)
             order.push_back(k - 2);
         size_t nextJ = currJ + 2 * prevJ;

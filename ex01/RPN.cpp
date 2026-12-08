@@ -21,6 +21,8 @@ void    do_add(std::stack<long, std::list<long> > &pile)
     tmp += pile.top();
     pile.pop();
     pile.push(tmp);
+    if (pile.top() > INT_MAX || pile.top() < INT_MIN)
+        throw std::runtime_error("Error: integer overflow");
     return ;
 }
 
@@ -33,6 +35,8 @@ void    do_sub(std::stack<long, std::list<long> > &pile)
     long tmp2 = pile.top();
     pile.pop();
     pile.push((tmp2 - tmp1));
+    if (pile.top() > INT_MAX || pile.top() < INT_MIN)
+        throw std::runtime_error("Error: integer overflow");
     return ;
 }
 
@@ -45,6 +49,8 @@ void    do_mult(std::stack<long, std::list<long> > &pile)
     tmp *= pile.top();
     pile.pop();
     pile.push(tmp);
+    if (pile.top() > INT_MAX || pile.top() < INT_MIN)
+        throw std::runtime_error("Error: integer overflow");
     return ;
 }
 
@@ -59,6 +65,8 @@ void    do_div(std::stack<long, std::list<long> > &pile)
     long tmp2 = pile.top();
     pile.pop();
     pile.push((tmp2 / tmp1));
+    if (pile.top() > INT_MAX || pile.top() < INT_MIN)
+        throw std::runtime_error("Error: integer overflow");
     return ;
 }
 

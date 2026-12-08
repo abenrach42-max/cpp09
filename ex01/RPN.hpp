@@ -19,6 +19,7 @@
 # include <iomanip>
 # include <stack>
 # include <list>
+# include <climits>
 
 void    do_operation(std::stack<long, std::list<long> > &pile, char c);
 void    do_add(std::stack<long, std::list<long> > &pile);
